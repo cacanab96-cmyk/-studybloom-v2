@@ -142,15 +142,15 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 
 <!-- PERPUSTAKAAN MATERI -->
 <section id="library" class="page hide">
-<div class="sectionhead"><h2>Perpustakaan materi</h2><span class="pill">PDF · DOCX · TXT · OCR GAMBAR</span></div>
+<div class="sectionhead"><h2>Perpustakaan materi</h2><span class="pill">PDF · DOCX · TXT · LOKAL</span></div>
 <div class="card"><h3 id="matFormHeading">Simpan materi baru</h3>
 <div class="formgrid">
   <input id="matTitle" class="field" placeholder="Nama materi / bab">
   <input id="matSubject" class="field" placeholder="Mata pelajaran">
   <select id="matSource" class="field"><option>Materi dari guru</option><option>Materi dari internet</option><option>Catatan sendiri</option><option>Foto / Scan catatan</option></select>
-  <input id="matFile" type="file" class="field" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp" onchange="extractUploadedFile(this,'matText','libExtractStatus')">
-  <div id="libExtractStatus" class="full muted">Unggah <b>PDF (.pdf)</b>, <b>Word (.docx)</b>, <b>TXT (.txt)</b>, atau <b>Gambar (.jpg/.png)</b> untuk ekstraksi teks / OCR otomatis melalui backend.</div>
-  <textarea id="matText" class="field full" placeholder="Tempel teks materi di sini atau unggah dokumen/gambar di atas..."></textarea>
+  <input id="matFile" type="file" class="field" accept=".pdf,.docx,.txt" onchange="extractUploadedFile(this,'matText','libExtractStatus')">
+  <div id="libExtractStatus" class="full muted">Pilih <b>PDF (.pdf)</b>, <b>Word (.docx)</b>, atau <b>TXT (.txt)</b> untuk membaca teks langsung di perangkatmu.</div>
+  <textarea id="matText" class="field full" placeholder="Tempel teks materi di sini atau unggah dokumen di atas..."></textarea>
   <div class="full row">
     <button id="btnSaveMaterial" onclick="addMaterial()">Simpan materi</button>
     <button id="btnCancelEditMat" type="button" class="secondary hide" onclick="cancelEditMaterial()">Batal edit</button>
@@ -176,29 +176,29 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
   <div class="row" style="justify-content:space-between">
     <div>
       <b>Sumber Materi untuk AI</b>
-      <p class="muted" style="margin:3px 0 0">Pilih materi dari Perpustakaan, unggah PDF/DOCX/JPG/PNG, atau tempel teks langsung.</p>
+      <p class="muted" style="margin:3px 0 0">Pilih materi dari Perpustakaan, unggah PDF/DOCX/TXT, atau tempel teks langsung.</p>
     </div>
-    <button type="button" class="secondary" style="font-size:12px;padding:7px 11px" onclick="toggleBackendConfig()">⚙ Konfigurasi Backend & Keamanan</button>
+    <button type="button" class="secondary" style="font-size:12px;padding:7px 11px" onclick="toggleBackendConfig()">⚙ Pengaturan Backend AI</button>
   </div>
   <div id="backendConfigBox" class="hide" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
     <div class="formgrid">
-      <label class="muted">URL Server Backend StudyBloom
-        <input id="backendUrlInput" class="field" placeholder="http://localhost:8787">
+      <label class="muted">URL Server Backend StudyBloom (HTTPS)
+        <input id="backendUrlInput" class="field" placeholder="https://nama-backend-kamu.onrender.com">
       </label>
-      <label class="muted">Token Akses Backend (opsional, jika diset di .env server)
+      <label class="muted">Token Akses Backend (opsional)
         <input id="backendTokenInput" type="password" class="field" placeholder="Kosongkan jika tidak memakai token">
       </label>
     </div>
     <div class="row" style="margin-top:8px">
-      <button type="button" class="soft" onclick="saveBackendUrl()">Simpan & Cek Koneksi</button>
-      <span class="muted">API key Gemini hanya disimpan di server backend, tidak pernah di browser.</span>
+      <button type="button" class="soft" onclick="saveBackendUrl()">Simpan &amp; Cek Koneksi</button>
+      <span class="muted">Fitur generate AI membutuhkan server backend aktif yang sudah di-deploy.</span>
     </div>
   </div>
   <div class="formgrid" style="margin-top:12px">
     <select id="aiMaterialSelect" class="field" onchange="loadMaterialIntoAI()"></select>
     <input id="aiSubjectInput" class="field" placeholder="Mata pelajaran (misal: Biologi, Fisika, Sejarah)">
-    <input id="aiFileUpload" type="file" class="field full" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp" onchange="extractUploadedFile(this,'aiSourceText','aiExtractStatus')">
-    <div id="aiExtractStatus" class="full muted">Mendukung ekstraksi teks PDF, DOCX, TXT dan OCR gambar JPG/PNG (maks. 10 MB).</div>
+    <input id="aiFileUpload" type="file" class="field full" accept=".pdf,.docx,.txt" onchange="extractUploadedFile(this,'aiSourceText','aiExtractStatus')">
+    <div id="aiExtractStatus" class="full muted">Mendukung pembacaan teks PDF, DOCX, dan TXT langsung di browser.</div>
     <textarea id="aiSourceText" class="field full" placeholder="Tempel teks materi pelajaran di sini atau pilih materi tersimpan di atas..."></textarea>
   </div>
 </div>
@@ -215,14 +215,14 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 <!-- 1. AI QUESTION GENERATOR -->
 <div id="ai-tab-gen-quiz" class="card">
   <h3>AI Question Generator</h3>
-  <p class="muted">Membuat soal otomatis lengkap dengan kunci jawaban dan pembahasan <b>hanya berdasarkan materi sumber</b>.</p>
+  <p class="muted">Membuat soal otomatis lengkap dengan kunci jawaban dan pembahasan berdasarkan materi sumber (memerlukan server backend aktif).</p>
   <div class="formgrid">
     <label class="muted">Jenis soal
       <select id="aiQType" class="field">
         <option value="pilihan_ganda" selected>Pilihan Ganda (4 opsi)</option>
         <option value="benar_salah">Benar – Salah</option>
         <option value="uraian">Uraian / Esai Singkat</option>
-        <option value="campuran">Campuran (PG, Benar-Salah & Uraian)</option>
+        <option value="campuran">Campuran (PG, Benar-Salah &amp; Uraian)</option>
       </select>
     </label>
     <label class="muted">Jumlah soal
@@ -285,7 +285,7 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 <!-- 4. AI ACTIVE RECALL -->
 <div id="ai-tab-gen-recall" class="card hide">
   <h3>AI Active Recall</h3>
-  <p class="muted">AI membuat pertanyaan terbuka dari materi, memeriksa jawaban uraianmu, memberikan koreksi, saran, dan menunjukkan konsep yang belum dikuasai.</p>
+  <p class="muted">AI membuat pertanyaan terbuka dari materi, memeriksa jawaban uraianmu, dan menampilkan konsep yang belum dikuasai.</p>
   <div class="row">
     <label class="muted">Jumlah pertanyaan:
       <select id="aiRecallCount" class="field" style="width:auto;display:inline-block">
@@ -303,7 +303,7 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 <!-- 5. AI EXPLANATION -->
 <div id="ai-tab-gen-explain" class="card hide">
   <h3>AI Explanation</h3>
-  <p class="muted">Menjelaskan materi atau soal dengan bahasa sederhana, langkah demi langkah, dan contoh yang relevan berdasarkan sumber materi.</p>
+  <p class="muted">Menjelaskan materi atau soal dengan bahasa sederhana, langkah demi langkah, dan contoh yang relevan.</p>
   <div class="formgrid">
     <label class="full muted">Pilih soal dari Bank Soal (opsional)
       <select id="aiExplainBankSelect" class="field" onchange="fillExplainFromBank()">
@@ -323,12 +323,12 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 <!-- 6. AI STUDY ASSISTANT -->
 <div id="ai-tab-gen-assistant" class="card hide">
   <h3>AI Study Assistant</h3>
-  <p class="muted">Tanyakan apa saja tentang dokumen materi yang dipilih. AI mengutamakan dokumenmu dan akan berkata jujur jika informasi tidak ditemukan dalam materi.</p>
+  <p class="muted">Tanyakan apa saja tentang dokumen materi yang dipilih berdasarkan isi materi tersebut.</p>
   <div id="assistantChatBox" class="chat-box">
     <div class="chat-msg ai">Halo! Pilih materi di bagian atas, lalu ajukan pertanyaanmu tentang isi dokumen tersebut.</div>
   </div>
   <div class="row" style="margin-top:10px">
-    <input id="assistantInput" class="field" style="flex:1" placeholder="Tanyakan isi materi yang diunggah..." onkeydown="if(event.key==='Enter')askAssistant()">
+    <input id="assistantInput" class="field" style="flex:1" placeholder="Tanyakan isi materi..." onkeydown="if(event.key==='Enter')askAssistant()">
     <button id="btnAskAssistant" onclick="askAssistant()">Kirim</button>
     <button type="button" class="secondary" onclick="clearAssistantChat()">Reset Chat</button>
   </div>
@@ -341,7 +341,7 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 
 <!-- SISTEM BELAJAR: JADWAL, TARGET, KALENDER & POMODORO -->
 <section id="planner" class="page hide">
-<div class="sectionhead"><h2>Jadwal, Target & Fokus Belajar</h2><span class="pill">POMODORO · KALENDER · TARGET</span></div>
+<div class="sectionhead"><h2>Jadwal, Target &amp; Fokus Belajar</h2><span class="pill">POMODORO · KALENDER · TARGET</span></div>
 
 <div class="grid">
   <div class="card">
@@ -379,13 +379,13 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 </div>
 
 <div class="card" style="margin-top:14px">
-  <h3>Tambah Jadwal & Pengingat Belajar</h3>
+  <h3>Tambah Jadwal &amp; Pengingat Belajar</h3>
   <div class="formgrid">
     <input id="schedDate" type="date" class="field">
     <input id="schedTime" type="time" class="field" value="16:00">
     <input id="schedSubject" class="field" placeholder="Mata pelajaran">
     <input id="schedTopic" class="field" placeholder="Materi / target yang akan dipelajari">
-    <div class="full row"><button onclick="addSchedule()">Tambah ke Jadwal & Kalender</button></div>
+    <div class="full row"><button onclick="addSchedule()">Tambah ke Jadwal &amp; Kalender</button></div>
   </div>
   <div id="scheduleList" style="margin-top:14px"></div>
 </div>
@@ -403,55 +403,18 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 </section>
 
 <!-- CATATAN PINTAR -->
-<section id="notes" class="page hide"><div class="sectionhead"><h2>Catatan pintar</h2><span class="pill">PASTEL HIGHLIGHT</span></div><div class="card"><p class="muted">Pilih materi yang sudah disimpan untuk menyusun catatan terstruktur dengan penanda warna berbasis kata kunci, atau gunakan <b>AI Studio → AI Summary</b> untuk rangkuman AI.</p><select id="noteMaterial" class="field"></select><div class="row" style="margin-top:12px"><button onclick="makeNote()">Susun ulang catatan</button><button class="secondary" onclick="window.print()">Cetak / simpan PDF</button></div></div><div id="noteOutput" style="margin-top:15px"></div></section>
+<section id="notes" class="page hide"><div class="sectionhead"><h2>Catatan pintar</h2><span class="pill">PASTEL HIGHLIGHT</span></div><div class="card"><p class="muted">Pilih materi yang sudah disimpan untuk menyusun catatan terstruktur dengan penanda warna berbasis kata kunci.</p><select id="noteMaterial" class="field"></select><div class="row" style="margin-top:12px"><button onclick="makeNote()">Susun ulang catatan</button><button class="secondary" onclick="window.print()">Cetak / simpan PDF</button></div></div><div id="noteOutput" style="margin-top:15px"></div></section>
 
 <!-- SQ3R -->
 <section id="sq3r" class="page hide">
-<div class="sectionhead"><h2>Metode SQ3R</h2><span class="pill">5 LANGKAH BELAJAR + AI</span></div>
-<div class="hero"><h1>Baca, tanyakan, jelaskan kembali, lalu ulas.</h1><p>Gunakan catatan guru, foto tulisan tangan, foto papan tulis, PDF, atau teks ketikan. AI membantu membaca materi, membuat pertanyaan, menjelaskan, menguji pemahaman, dan membuat ulasan tanpa mewajibkan sampul buku, nama penulis, penerbit, atau nomor halaman.</p></div>
-<div class="step"><b>S</b><div><strong>Survey · Meninjau</strong><div class="muted">Amati gambaran umum topik, struktur catatan/papan tulis, poin utama, atau bagian materi yang tersedia.</div></div></div>
-<div class="step"><b>Q</b><div><strong>Question · Bertanya</strong><div class="muted">Susun pertanyaan penting dari topik atau bagian materi yang ingin dipahami.</div></div></div>
-<div class="step"><b>R1</b><div><strong>Read · Membaca</strong><div class="muted">Baca dan pahami isi materi atau hasil bacaan AI untuk menemukan jawaban atas pertanyaan.</div></div></div>
-<div class="step"><b>R2</b><div><strong>Recite · Menuturkan</strong><div class="muted">Jelaskan kembali inti materi dengan kata-katamu sendiri dan uji pemahamanmu.</div></div></div>
-<div class="step"><b>R3</b><div><strong>Review · Mengulas</strong><div class="muted">Periksa bagian yang belum jelas, perkuat konsep yang kurang, dan simpan ulasan latihan.</div></div></div>
-
-<div class="card" style="margin-top:14px">
-<h3>Lembar Kerja &amp; Asisten SQ3R Berbasis AI</h3>
-<div class="formgrid" style="margin-top:10px">
-<label>Ambil dari materi tersimpan (opsional)<select id="sqMaterial" class="field" onchange="applyMaterialToSq3r()"></select></label>
-<label>Jenis sumber belajar<select id="sqSourceType" class="field">
-<option value="catatan_manual">Catatan Guru / Catatan Teks</option>
-<option value="foto_catatan_tulis_tangan">Foto Catatan Tulisan Tangan</option>
-<option value="foto_papan_tulis">Foto Papan Tulis</option>
-<option value="buku_pdf_dokumen">Dokumen PDF / Teks Materi</option>
-<option value="gambar_atau_teks">Gabungan Foto &amp; Teks Ketikan</option>
-</select></label>
-<label>Judul topik / catatan (opsional)<input id="sqTitle" class="field" placeholder="Contoh: Ekosistem &amp; Rantai Makanan"></label>
-<label>Mata pelajaran (opsional)<input id="sqSubject" class="field" placeholder="Contoh: Biologi / IPA / Sejarah"></label>
-<label class="full">Unggah foto catatan / papan tulis (opsional, maks. 5 foto JPG/PNG/WEBP)<input id="sqImagesInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple class="field" onchange="handleSq3rImagesChange(event)">
-<span id="sqImagesPreview" class="muted small" style="display:block;margin-top:6px">Belum ada foto dilampirkan.</span></label>
-<label class="full">Teks materi / catatan guru / ketikan<textarea id="sqMaterialText" class="field" placeholder="Tempel atau ketik isi catatan guru, ringkasan PDF, atau materi yang ingin dipelajari..."></textarea></label>
-</div>
-<div class="row" style="margin-top:10px">
-<button onclick="runAiSq3r(false)">Proses &amp; Pandu SQ3R dengan AI</button>
-<button class="secondary" onclick="clearSq3rForm()">Bersihkan form</button>
-<span id="sqAiStatus" class="muted small"></span>
-</div>
-<div id="sqUnclearBox" class="hide" style="margin-top:12px"></div>
-<div id="sqAiResultBox" style="margin-top:12px"></div>
-
-<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-<h4>Catatan Lembar Kerja SQ3R</h4>
-<div class="formgrid" style="margin-top:10px">
-<label class="full">S — Hasil tinjauan awal<textarea id="sqSurvey" class="field" placeholder="Catat gambaran umum topik, poin utama, atau bagian yang terlihat."></textarea></label>
-<label class="full">Q — Pertanyaan yang dibuat<textarea id="sqQuestion" class="field" placeholder="Tuliskan pertanyaan yang ingin kamu jawab dari materi ini."></textarea></label>
-<label class="full">R1 — Catatan bacaan &amp; jawaban<textarea id="sqRead" class="field" placeholder="Tuliskan jawaban atas pertanyaan dan konsep penting dari materi."></textarea></label>
-<label class="full">R2 — Ceritakan kembali &amp; uji pemahaman<textarea id="sqRecite" class="field" placeholder="Jelaskan kembali dengan kata-katamu sendiri dan catat hasil uji pemahaman."></textarea></label>
-<label class="full">R3 — Ulasan &amp; perbaikan<textarea id="sqReview" class="field" placeholder="Apa yang sudah dipahami? Bagian mana yang perlu diulas ulang?"></textarea></label>
-</div>
-<div class="row" style="margin-top:10px"><button onclick="saveSQ3R()">Simpan latihan SQ3R</button><span class="muted">Tersimpan di perangkat ini.</span></div>
-<div id="sqHistory" style="margin-top:14px"></div>
-</div></section>
+<div class="sectionhead"><h2>Metode SQ3R</h2><span class="pill">5 LANGKAH BELAJAR</span></div>
+<div class="hero"><h1>Baca, tanyakan, lalu jelaskan kembali.</h1><p>Gunakan lima langkah SQ3R agar membaca materi lebih terarah dan mudah diingat.</p></div>
+<div class="step"><b>S</b><div><strong>Survey · Meninjau</strong><div class="muted">Lihat judul, subjudul, gambar, dan ringkasan singkat sebelum membaca detail.</div></div></div>
+<div class="step"><b>Q</b><div><strong>Question · Bertanya</strong><div class="muted">Ubah setiap judul atau bagian penting menjadi pertanyaan yang ingin dijawab.</div></div></div>
+<div class="step"><b>R1</b><div><strong>Read · Membaca</strong><div class="muted">Baca bagian tersebut sambil mencari jawaban atas pertanyaan yang dibuat.</div></div></div>
+<div class="step"><b>R2</b><div><strong>Recite · Menuturkan</strong><div class="muted">Tutup materi dan jelaskan inti bacaan dengan kata-katamu sendiri.</div></div></div>
+<div class="step"><b>R3</b><div><strong>Review · Mengulas</strong><div class="muted">Ulangi bagian yang masih membingungkan beberapa hari kemudian.</div></div></div>
+<div class="card"><h3>Latihan SQ3R</h3><select id="sqMaterial" class="field"></select><div class="formgrid" style="margin-top:10px"><input id="sqTitle" class="field full" placeholder="Judul latihan / topik"><textarea id="sqQuestion" class="field" placeholder="Pertanyaan penting dari bacaan..."></textarea><textarea id="sqRecite" class="field" placeholder="Ceritakan kembali dengan bahasamu sendiri..."></textarea><textarea id="sqReview" class="field full" placeholder="Hal yang perlu diulas kembali..."></textarea></div><div class="row" style="margin-top:10px"><button onclick="saveSQ3R()">Simpan latihan SQ3R</button><span class="muted">Tersimpan di perangkat ini.</span></div><div id="sqHistory" style="margin-top:14px"></div></div></section>
 
 <!-- ACTIVE RECALL -->
 <section id="recall" class="page hide">
@@ -470,7 +433,7 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 </div>
 <div class="card" style="margin-top:14px">
 <h3>3. Kerjakan 3 pertanyaan terbuka</h3>
-<p class="muted">Pertanyaan dibuat dari catatan yang kamu tulis. Untuk evaluasi & koreksi otomatis oleh AI, gunakan tab <b>AI Studio → 4. AI Active Recall</b>.</p>
+<p class="muted">Pertanyaan dibuat dari catatan yang kamu tulis.</p>
 <button onclick="makeRecallQuestions()">Buat 3 pertanyaan</button>
 <div id="recallQuestions"></div>
 </div>
@@ -489,7 +452,7 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 
 <!-- KUIS & LATIHAN -->
 <section id="quiz" class="page hide">
-<div class="sectionhead"><h2>Kuis & latihan</h2><span class="pill">BANK SOAL + PENILAIAN</span></div>
+<div class="sectionhead"><h2>Kuis &amp; latihan</h2><span class="pill">BANK SOAL + PENILAIAN</span></div>
 <div class="card"><h3>1. Tambahkan soal ke bank soal</h3><p class="muted">Masukkan soal secara manual atau buat otomatis lewat <b>AI Studio → 1. AI Question Generator</b>.</p>
 <div class="formgrid"><select id="quizMaterial" class="field full"></select><textarea id="qPrompt" class="field full" placeholder="Tulis pertanyaan..."></textarea>
 <input id="qA" class="field" placeholder="Pilihan A"><input id="qB" class="field" placeholder="Pilihan B"><input id="qC" class="field" placeholder="Pilihan C"><input id="qD" class="field" placeholder="Pilihan D">
@@ -506,7 +469,7 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
 <!-- EVALUASI -->
 <section id="progress" class="page hide">
 <div class="sectionhead"><h2>Evaluasi belajar</h2></div>
-<div class="grid"><div class="card"><div class="muted">Materi tersimpan</div><div class="stat" id="pMaterials">0</div></div><div class="card"><div class="muted">Catatan dibuat</div><div class="stat" id="pNotes">0</div></div><div class="card"><div class="muted">Sesi belajar & AI</div><div class="stat" id="pSessions">0</div></div></div>
+<div class="grid"><div class="card"><div class="muted">Materi tersimpan</div><div class="stat" id="pMaterials">0</div></div><div class="card"><div class="muted">Catatan dibuat</div><div class="stat" id="pNotes">0</div></div><div class="card"><div class="muted">Sesi belajar &amp; AI</div><div class="stat" id="pSessions">0</div></div></div>
 
 <div class="card" style="margin-top:14px">
   <h3>Grafik Perkembangan Nilai Kuis</h3>
@@ -520,10 +483,10 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
   <div id="studyRecommendations"></div>
 </div>
 
-<div class="card" style="margin-top:14px"><h3>Backup & Restore Data StudyBloom</h3><p class="muted">Ekspor seluruh data (materi, catatan, soal, hasil kuis, jadwal, dan hasil AI) secara berkala agar aman.</p><div class="row"><button onclick="exportBackup()">Ekspor Backup (.json)</button><label class="button secondary" style="cursor:pointer">Restore Backup<input id="importBackupFile" type="file" accept=".json,application/json" hidden onchange="importBackup(event)"></label></div></div>
+<div class="card" style="margin-top:14px"><h3>Backup &amp; Restore Data StudyBloom</h3><p class="muted">Ekspor seluruh data (materi, catatan, soal, hasil kuis, jadwal, dan hasil AI) secara berkala agar aman.</p><div class="row"><button onclick="exportBackup()">Ekspor Backup (.json)</button><label class="button secondary" style="cursor:pointer">Restore Backup<input id="importBackupFile" type="file" accept=".json,application/json" hidden onchange="importBackup(event)"></label></div></div>
 
 <div class="sectionhead"><h2>Hasil kuis</h2></div><div id="quizHistory"></div>
-<div class="sectionhead"><h2>Analisis materi & topik yang belum dikuasai</h2></div><div id="weakTopics"></div>
+<div class="sectionhead"><h2>Analisis materi &amp; topik yang belum dikuasai</h2></div><div id="weakTopics"></div>
 <div class="sectionhead"><h2>Riwayat aktivitas belajar</h2></div><div id="history"></div>
 </section>
 
@@ -542,7 +505,6 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
   </div>
 </div>
 
-
 <!-- MODAL KONFIGURASI BACKEND CEPAT -->
 <div id="quickBackendModal" class="modal-backdrop hide" onclick="if(event.target===this)closeQuickBackendModal()">
   <div class="modal-card">
@@ -551,35 +513,25 @@ button,input,textarea,select{font:inherit}button,.button{cursor:pointer;border:0
       <button type="button" class="secondary" onclick="closeQuickBackendModal()">Tutup ✕</button>
     </div>
     <h3 style="margin:6px 0">Hubungkan ke Server Backend StudyBloom</h3>
-    <p class="muted">Jika dibuka di GitHub Pages dan backend berada di Render/Railway/VPS, masukkan URL HTTPS backend di bawah ini. Untuk input PDF/DOCX/TXT, StudyBloom juga punya fallback baca lokal di browser bila backend sedang offline.</p>
-    <label class="muted" style="display:block;margin-top:10px">URL Backend (contoh: https://studybloom-backend.onrender.com)
-      <input id="quickBackendUrl" class="field" placeholder="https://...">
+    <p class="muted">Jika server backend sudah di-deploy ke layanan online (seperti Render/Railway/VPS), masukkan URL HTTPS backend di bawah ini. Membaca file PDF/DOCX/TXT tetap bisa dilakukan langsung di browser.</p>
+    <label class="muted" style="display:block;margin-top:10px">URL Backend HTTPS
+      <input id="quickBackendUrl" class="field" placeholder="https://nama-backend-kamu.onrender.com">
     </label>
     <label class="muted" style="display:block;margin-top:10px">Token Akses Backend (opsional)
       <input id="quickBackendToken" type="password" class="field" placeholder="Kosongkan jika tidak dipakai">
     </label>
     <div class="row" style="margin-top:14px">
       <button type="button" onclick="saveQuickBackendConfig()">Simpan &amp; Cek Koneksi</button>
-      <button type="button" class="secondary" onclick="resetQuickBackendConfig()">Reset ke Default</button>
+      <button type="button" class="secondary" onclick="resetQuickBackendConfig()">Kosongkan URL</button>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 <script>
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
 const KEY='studybloom_v1';
 const BACKEND_URL_KEY='studybloom_backend_url';
 const BACKEND_TOKEN_KEY='studybloom_backend_token';
-const DEFAULT_BACKEND_URL=window.STUDYBLOOM_API_URL||localStorage.getItem(BACKEND_URL_KEY)||'http://localhost:8787';
 
 let data=JSON.parse(localStorage.getItem(KEY)||'{"materials":[],"notes":[],"sessions":[]}');
 data.questions=data.questions||[];
@@ -597,10 +549,13 @@ let calDate=new Date();
 
 function todayISO(){return new Date().toISOString().slice(0,10)}
 function recordActivityToday(){
-  const d=todayISO();
-  data.activityDates.push(d);
+  data.activityDates.push(todayISO());
 }
-function getBackendUrl(){return (localStorage.getItem(BACKEND_URL_KEY)||DEFAULT_BACKEND_URL).replace(/\/+$/,'')}
+function getBackendUrl(){
+  const raw=(localStorage.getItem(BACKEND_URL_KEY)||window.STUDYBLOOM_API_URL||'').trim().replace(/\/+$/,'');
+  if(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(raw))return '';
+  return raw;
+}
 function getBackendHeaders(isJson=true){
   const h={};
   if(isJson)h['Content-Type']='application/json';
@@ -617,17 +572,22 @@ function toggleBackendConfig(){
 function saveBackendUrl(){
   const val=document.getElementById('backendUrlInput').value.trim().replace(/\/+$/,'');
   const tok=document.getElementById('backendTokenInput').value.trim();
-  if(!val){toast('Masukkan URL backend yang valid.');return}
   localStorage.setItem(BACKEND_URL_KEY,val);
   localStorage.setItem(BACKEND_TOKEN_KEY,tok);
-  toast('Pengaturan backend disimpan.');
+  toast(val?'URL backend disimpan. Mengecek koneksi...':'URL backend dikosongkan.');
   checkBackendHealth();
 }
 
 async function checkBackendHealth(){
   const dot=document.getElementById('apiDot'),txt=document.getElementById('apiStatusText');
+  const bUrl=getBackendUrl();
+  if(!bUrl){
+    dot.className='status-dot err';
+    txt.textContent='Mode Lokal (Klik atur URL AI)';
+    return;
+  }
   try{
-    const res=await fetch(getBackendUrl()+'/api/health');
+    const res=await fetch(bUrl+'/api/health');
     const json=await res.json();
     if(res.ok&&json.ok&&json.geminiConfigured){
       dot.className='status-dot ok';
@@ -638,7 +598,7 @@ async function checkBackendHealth(){
     }else throw new Error();
   }catch(_e){
     dot.className='status-dot err';
-    txt.textContent='AI belum terhubung (atur URL)';
+    txt.textContent='Backend AI belum terhubung';
   }
 }
 
@@ -659,14 +619,14 @@ function show(id){
 }
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
 
-/* --- B. PENGELOLAAN MATERI (PDF, DOCX, TXT, OCR JPG/PNG) --- */
+/* --- PEMBACA DOKUMEN LOKAL (PDF, DOCX, TXT) --- */
 function loadScriptOnce(src){
   return new Promise((resolve,reject)=>{
     if([...document.scripts].some(s=>s.src===src))return resolve();
     const sc=document.createElement('script');
     sc.src=src;
     sc.onload=()=>resolve();
-    sc.onerror=()=>reject(new Error('Gagal memuat pustaka pendukung: '+src));
+    sc.onerror=()=>reject(new Error('Gagal memuat pustaka pendukung.'));
     document.head.appendChild(sc);
   });
 }
@@ -683,11 +643,14 @@ async function extractPdfInBrowser(file){
     const page=await doc.getPage(p);
     const tc=await page.getTextContent();
     const pageStr=tc.items.map(it=>it.str||'').join(' ').replace(/\s+/g,' ').trim();
-    if(pageStr)fullText+=`[Halaman ${p}]\n${pageStr}\n\n`;
+    if(pageStr)fullText+=`[Halaman ${p}]
+${pageStr}
+
+`;
   }
   const cleaned=fullText.trim();
   if(!cleaned){
-    throw new Error('PDF ini kemungkinan hasil scan/gambar (tidak memiliki teks terpilih). Jalankan backend AI dengan GEMINI_API_KEY untuk OCR otomatis, atau salin teksnya.');
+    throw new Error('PDF ini tidak memiliki teks yang bisa dipilih. Silakan salin teksnya secara manual.');
   }
   return cleaned.slice(0,50000);
 }
@@ -697,24 +660,12 @@ async function extractDocxInBrowser(file){
   if(!window.mammoth)throw new Error('Pustaka pembaca DOCX tidak tersedia.');
   const buf=await file.arrayBuffer();
   const res=await window.mammoth.extractRawText({arrayBuffer:buf});
-  const cleaned=(res&&res.value||'').replace(/\n{3,}/g,'\n\n').trim();
-  if(!cleaned)throw new Error('Dokumen DOCX kosong atau tidak memuat teks yang dapat dibaca.');
-  return cleaned.slice(0,50000);
-}
+  const cleaned=(res&&res.value||'').replace(/
+{3,}/g,'
 
-async function extractDocumentFallback(file){
-  const lower=(file.name||'').toLowerCase();
-  if(lower.endsWith('.txt')||file.type==='text/plain'){
-    const txt=await file.text();
-    return txt.trim().slice(0,50000);
-  }
-  if(lower.endsWith('.pdf')||file.type==='application/pdf'){
-    return await extractPdfInBrowser(file);
-  }
-  if(lower.endsWith('.docx')||file.type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'){
-    return await extractDocxInBrowser(file);
-  }
-  throw new Error('Backend AI offline dan format ini memerlukan server backend (OCR gambar / format lain).');
+').trim();
+  if(!cleaned)throw new Error('Dokumen DOCX kosong.');
+  return cleaned.slice(0,50000);
 }
 
 function openQuickBackendModal(){
@@ -728,17 +679,16 @@ function closeQuickBackendModal(){
 function saveQuickBackendConfig(){
   const u=document.getElementById('quickBackendUrl').value.trim().replace(/\/+$/,'');
   const t=document.getElementById('quickBackendToken').value.trim();
-  if(!u){toast('Masukkan URL server backend.');return}
   localStorage.setItem(BACKEND_URL_KEY,u);
   localStorage.setItem(BACKEND_TOKEN_KEY,t);
   closeQuickBackendModal();
-  toast('URL backend disimpan. Mengecek koneksi...');
+  toast(u?'URL backend disimpan. Mengecek koneksi...':'URL backend dikosongkan.');
   checkBackendHealth();
 }
 function resetQuickBackendConfig(){
   localStorage.removeItem(BACKEND_URL_KEY);
   localStorage.removeItem(BACKEND_TOKEN_KEY);
-  document.getElementById('quickBackendUrl').value=getBackendUrl();
+  document.getElementById('quickBackendUrl').value='';
   document.getElementById('quickBackendToken').value='';
   checkBackendHealth();
 }
@@ -747,44 +697,28 @@ async function extractUploadedFile(inputEl,targetTextareaId,statusElId){
   const file=inputEl.files?.[0];
   if(!file)return;
   const statusEl=document.getElementById(statusElId);
-  const isImg=/\.(jpg|jpeg|png|webp)$/i.test(file.name)||file.type.startsWith('image/');
-  statusEl.innerHTML=`<span class="row"><span class="spinner dark"></span> ${isImg?'Menjalankan OCR pada gambar':'Mengekstrak teks dokumen'} <b>${esc(file.name)}</b>...</span>`;
+  const lower=(file.name||'').toLowerCase();
+  statusEl.innerHTML=`<span class="row"><span class="spinner dark"></span> Membaca <b>${esc(file.name)}</b>...</span>`;
   try{
-    const form=new FormData();
-    form.append('file',file);
-    const res=await fetch(getBackendUrl()+'/api/extract-document',{
-      method:'POST',
-      headers:getBackendHeaders(false),
-      body:form
-    });
-    const json=await res.json();
-    if(!res.ok||!json.ok)throw new Error(json.error||'Gagal membaca dokumen atau gambar.');
-    document.getElementById(targetTextareaId).value=json.text;
+    let text='';
+    if(lower.endsWith('.txt')||file.type==='text/plain'){
+      text=(await file.text()).trim().slice(0,50000);
+    }else if(lower.endsWith('.pdf')||file.type==='application/pdf'){
+      text=await extractPdfInBrowser(file);
+    }else if(lower.endsWith('.docx')||file.type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'){
+      text=await extractDocxInBrowser(file);
+    }else{
+      throw new Error('Format file belum didukung. Gunakan PDF, DOCX, atau TXT.');
+    }
+    document.getElementById(targetTextareaId).value=text;
     if(targetTextareaId==='matText'&&!document.getElementById('matTitle').value.trim()){
       document.getElementById('matTitle').value=file.name.replace(/\.[^.]+$/,'');
     }
-    statusEl.textContent=`Berhasil (${json.mode==='ocr'?'OCR Gambar':'Ekstraksi Dokumen'}): ${json.fileName} — ${json.charCount.toLocaleString('id-ID')} karakter terbaca.`;
-    toast(json.mode==='ocr'?'Teks gambar berhasil dibaca (OCR).':'Teks dokumen berhasil diekstrak.');
+    statusEl.textContent=`Berhasil dibaca: ${file.name} (${text.length.toLocaleString('id-ID')} karakter).`;
+    toast('Teks dokumen berhasil dibaca.');
   }catch(err){
-    if(!isImg){
-      try{
-        statusEl.innerHTML=`<span class="row"><span class="spinner dark"></span> Backend offline — membaca <b>${esc(file.name)}</b> langsung di browser...</span>`;
-        const localText=await extractDocumentFallback(file);
-        document.getElementById(targetTextareaId).value=localText;
-        if(targetTextareaId==='matText'&&!document.getElementById('matTitle').value.trim()){
-          document.getElementById('matTitle').value=file.name.replace(/\.[^.]+$/,'');
-        }
-        statusEl.textContent=`Berhasil dibaca langsung di browser (mode lokal): ${file.name} — ${localText.length.toLocaleString('id-ID')} karakter.`;
-        toast('Teks dokumen berhasil dibaca di browser.');
-        return;
-      }catch(localErr){
-        statusEl.innerHTML='<span style="color:#a54e59">'+esc(localErr.message||err.message)+'</span>';
-        toast('Gagal membaca dokumen.');
-        return;
-      }
-    }
-    statusEl.innerHTML='<span style="color:#a54e59">'+esc(err.message||'Gagal terhubung ke backend untuk memproses file.')+'</span>';
-    toast('Gagal memproses file.');
+    statusEl.innerHTML='<span style="color:#a54e59">'+esc(err.message||'Gagal membaca file.')+'</span>';
+    toast('Gagal membaca dokumen.');
   }
 }
 
@@ -835,11 +769,10 @@ function renderMaterials(){
   });
 
   if(!list.length){
-    materials.innerHTML='<div class="empty">Belum ada materi yang cocok. Unggah PDF, DOCX, TXT, gambar, atau tempel teks materi di atas.</div>';
+    materials.innerHTML='<div class="empty">Belum ada materi yang cocok. Unggah PDF, DOCX, TXT, atau tempel teks materi di atas.</div>';
     return;
   }
 
-  // Kelompokkan berdasarkan mata pelajaran
   const grouped={};
   list.forEach(m=>{const k=m.subject||'Umum';(grouped[k]=grouped[k]||[]).push(m)});
   materials.innerHTML=Object.entries(grouped).map(([subj,items])=>`
@@ -849,7 +782,7 @@ function renderMaterials(){
         <div>
           <strong>${esc(m.title)}</strong>
           <span class="muted">${esc(m.source)} · ${esc(m.created)}</span>
-          <div class="muted">${m.text?m.text.length.toLocaleString('id-ID')+' karakter teks siap diproses AI':(m.file?'File: '+esc(m.file):'Belum ada teks materi')}</div>
+          <div class="muted">${m.text?m.text.length.toLocaleString('id-ID')+' karakter teks tersimpan':(m.file?'File: '+esc(m.file):'Belum ada teks materi')}</div>
         </div>
         <div class="row">
           <button type="button" class="secondary" onclick="previewMaterial(${m.id})">Pratinjau</button>
@@ -868,7 +801,7 @@ function previewMaterial(id){
   document.getElementById('previewSubject').textContent=m.subject||'Umum';
   document.getElementById('previewTitle').textContent=m.title;
   document.getElementById('previewMeta').textContent=`${m.source} · Dibuat: ${m.created}${m.file?' · File: '+m.file:''}`;
-  document.getElementById('previewBody').textContent=m.text||'(Belum ada teks yang diekstrak pada materi ini)';
+  document.getElementById('previewBody').textContent=m.text||'(Belum ada teks pada materi ini)';
   document.getElementById('previewModal').classList.remove('hide');
 }
 function closePreviewModal(){document.getElementById('previewModal').classList.add('hide')}
@@ -883,7 +816,7 @@ function useMaterial(id){
   show('library');
   toast('Mode edit materi aktif.');
 }
-function delMaterial(id){if(confirm('Hapus materi ini secara permanen? Catatan yang sudah dibuat tidak ikut dihapus.')){data.materials=data.materials.filter(m=>m.id!==id);persist();renderMaterials();toast('Materi dihapus.')}}
+function delMaterial(id){if(confirm('Hapus materi ini secara permanen?')){data.materials=data.materials.filter(m=>m.id!==id);persist();renderMaterials();toast('Materi dihapus.')}}
 function sendMaterialToAi(id){show('ai');const sel=document.getElementById('aiMaterialSelect');sel.value=String(id);loadMaterialIntoAI()}
 
 function fillSelects(){
@@ -896,7 +829,7 @@ function fillSelects(){
   });
 }
 
-/* --- A. AI STUDIO --- */
+/* --- AI STUDIO --- */
 function switchAiTab(tabName){
   document.querySelectorAll('.sub-tabs button[data-aitab]').forEach(b=>b.classList.toggle('active',b.dataset.aitab===tabName));
   ['gen-quiz','gen-summary','gen-cards','gen-recall','gen-explain','gen-assistant'].forEach(t=>{
@@ -914,25 +847,28 @@ function setLoading(btnId,loading,idleLabel){
   const btn=document.getElementById(btnId);
   if(!btn)return;
   btn.disabled=loading;
-  btn.innerHTML=loading?'<span class="spinner"></span> Sedang memproses AI...':idleLabel;
+  btn.innerHTML=loading?'<span class="spinner"></span> Sedang memproses...':idleLabel;
 }
 async function callAiEndpoint(endpoint,payload){
+  const bUrl=getBackendUrl();
+  if(!bUrl){
+    throw new Error('URL server backend AI belum diisi. Klik tombol status di pojok atas atau "⚙ Pengaturan Backend AI" lalu masukkan URL HTTPS backend yang sudah di-deploy.');
+  }
   let res;
   try{
-    res=await fetch(getBackendUrl()+endpoint,{
+    res=await fetch(bUrl+endpoint,{
       method:'POST',
       headers:getBackendHeaders(true),
       body:JSON.stringify(payload)
     });
   }catch(_netErr){
-    throw new Error('Server backend AI belum terhubung ('+getBackendUrl()+'). Fitur generate AI memerlukan server backend yang sudah di-deploy dan URL-nya diatur di pengaturan backend.');
+    throw new Error('Gagal terhubung ke server backend AI ('+bUrl+'). Pastikan server backend sudah di-deploy, aktif, dan mengizinkan akses dari domain ini.');
   }
   const json=await res.json().catch(()=>({ok:false,error:'Respons server tidak valid.'}));
   if(!res.ok||!json.ok)throw new Error(json.error||'Permintaan AI gagal diproses.');
   return json;
 }
 
-// 1. AI Question Generator (Pilihan Ganda, Benar-Salah, Uraian)
 async function runAiQuestionGenerator(){
   const material=document.getElementById('aiSourceText').value.trim();
   const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
@@ -942,12 +878,10 @@ async function runAiQuestionGenerator(){
   const topic=document.getElementById('aiQTopic').value.trim();
   const errBox=document.getElementById('aiQuizError'),outBox=document.getElementById('aiQuizOutput');
   errBox.innerHTML='';
-
-  if(material.length<80){
-    errBox.innerHTML='<div class="alert-box">Masukkan atau unggah materi minimal 80 karakter terlebih dahulu.</div>';
+  if(material.length<40){
+    errBox.innerHTML='<div class="alert-box">Masukkan atau unggah materi minimal 40 karakter terlebih dahulu.</div>';
     return;
   }
-
   setLoading('btnGenQuiz',true,'Buat Soal dengan AI');
   try{
     const res=await callAiEndpoint('/api/ai/questions',{material,subject,count,difficulty,questionType,topic});
@@ -1014,7 +948,6 @@ function saveGeneratedQuestionsToBank(){
   document.getElementById('quizMaterial').value=String(m.id);
 }
 
-// 2. AI Summary
 async function runAiSummary(){
   const material=document.getElementById('aiSourceText').value.trim();
   const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
@@ -1022,8 +955,7 @@ async function runAiSummary(){
   const title=(data.materials.find(x=>x.id===matId)||{}).title||'Rangkuman Materi';
   const errBox=document.getElementById('aiSummaryError'),outBox=document.getElementById('aiSummaryOutput');
   errBox.innerHTML='';
-  if(material.length<80){errBox.innerHTML='<div class="alert-box">Masukkan atau unggah materi minimal 80 karakter terlebih dahulu.</div>';return}
-
+  if(material.length<40){errBox.innerHTML='<div class="alert-box">Masukkan atau unggah materi minimal 40 karakter terlebih dahulu.</div>';return}
   setLoading('btnGenSummary',true,'Rangkum Materi dengan AI');
   try{
     const res=await callAiEndpoint('/api/ai/summary',{material,subject,title});
@@ -1040,7 +972,7 @@ async function runAiSummary(){
 }
 
 function renderSummaryView(container,s,subject,title){
-  const defsHtml=s.definitions?.length?`<h4>Definisi & Istilah</h4><ul>${s.definitions.map(d=>`<li><b>${esc(d.term)}:</b> ${esc(d.meaning)}</li>`).join('')}</ul>`:'';
+  const defsHtml=s.definitions?.length?`<h4>Definisi &amp; Istilah</h4><ul>${s.definitions.map(d=>`<li><b>${esc(d.term)}:</b> ${esc(d.meaning)}</li>`).join('')}</ul>`:'';
   const formulasHtml=s.formulas?.length?`<h4>Rumus dalam Materi</h4>${s.formulas.map(f=>`<div class="formula-box"><b>${esc(f.name)}</b>: ${esc(f.expression)}<div class="muted">${esc(f.notes)}</div></div>`).join('')}`:'';
   const examplesHtml=s.examples?.length?`<h4>Contoh</h4><ul>${s.examples.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'';
   const html=`<article class="note">
@@ -1048,7 +980,8 @@ function renderSummaryView(container,s,subject,title){
     <h2>${esc(title)}</h2>
     <div class="tile" style="margin:10px 0"><b>Ringkasan Singkat</b><p style="margin:6px 0 0">${esc(s.shortSummary)}</p></div>
     <h4>Ringkasan Lengkap</h4>
-    <p>${esc(s.fullSummary).replace(/\n+/g,'</p><p>')}</p>
+    <p>${esc(s.fullSummary).replace(/
++/g,'</p><p>')}</p>
     <h4>Poin Penting</h4>
     <ul>${s.keyPoints.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
     ${defsHtml}${formulasHtml}${examplesHtml}
@@ -1064,7 +997,6 @@ function saveAiSummaryToNotes(){
   persist();toast('Ringkasan AI disimpan ke Catatan Pintar.');
 }
 
-// 3. AI Flashcards (Flip, Navigasi, Acak, Penilaian Penguasaan)
 async function runAiFlashcards(){
   const material=document.getElementById('aiSourceText').value.trim();
   const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
@@ -1073,8 +1005,7 @@ async function runAiFlashcards(){
   const title=(data.materials.find(x=>x.id===matId)||{}).title||'Kartu Belajar';
   const errBox=document.getElementById('aiCardsError'),outBox=document.getElementById('aiCardsOutput');
   errBox.innerHTML='';
-  if(material.length<80){errBox.innerHTML='<div class="alert-box">Masukkan atau unggah materi minimal 80 karakter terlebih dahulu.</div>';return}
-
+  if(material.length<40){errBox.innerHTML='<div class="alert-box">Masukkan atau unggah materi minimal 40 karakter terlebih dahulu.</div>';return}
   setLoading('btnGenCards',true,'Buat Flashcards AI');
   try{
     const res=await callAiEndpoint('/api/ai/flashcards',{material,subject,title,count});
@@ -1098,7 +1029,6 @@ function renderFlashcardPlayer(container=document.getElementById('aiCardsOutput'
   const masteredCount=Object.values(flashcardMastery).filter(v=>v==='mastered').length;
   const reviewCount=Object.values(flashcardMastery).filter(v=>v==='review').length;
   const status=flashcardMastery[card.uid];
-
   container.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px">
     <span class="pill">Kartu ${flashcardIndex+1} dari ${flashcardDeck.length}</span>
     <span class="muted">Dikuasai: <b>${masteredCount}</b> · Perlu diulang: <b>${reviewCount}</b></span>
@@ -1126,29 +1056,26 @@ function prevFlashcard(){if(flashcardIndex>0){flashcardIndex--;flashcardFlipped=
 function nextFlashcard(){if(flashcardIndex<flashcardDeck.length-1){flashcardIndex++;flashcardFlipped=false;renderFlashcardPlayer()}}
 function shuffleFlashcards(){flashcardDeck=shuffleArray(flashcardDeck);flashcardIndex=0;flashcardFlipped=false;renderFlashcardPlayer();toast('Urutan kartu diacak.')}
 function rateFlashcard(level){
-  const card=flashcardDeck[flashcardIndex];
-  if(!card)return;
+  const card=flashcardDeck[flashcardIndex];if(!card)return;
   flashcardMastery[card.uid]=level;
   if(flashcardIndex<flashcardDeck.length-1){flashcardIndex++;flashcardFlipped=false;}
   renderFlashcardPlayer();
 }
 
-// 4. AI Active Recall
 async function runAiRecallQuestions(){
   const material=document.getElementById('aiSourceText').value.trim();
   const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
   const count=Number(document.getElementById('aiRecallCount').value)||4;
   const errBox=document.getElementById('aiRecallError'),stage=document.getElementById('aiRecallStage');
   errBox.innerHTML='';
-  if(material.length<60){errBox.innerHTML='<div class="alert-box">Pilih atau tempel materi minimal 60 karakter terlebih dahulu.</div>';return}
-
+  if(material.length<40){errBox.innerHTML='<div class="alert-box">Pilih atau tempel materi minimal 40 karakter terlebih dahulu.</div>';return}
   setLoading('btnGenAiRecall',true,'Buat Pertanyaan Active Recall');
   try{
     const res=await callAiEndpoint('/api/ai/recall-questions',{material,subject,count});
     aiRecallItems=res.questions;
     stage.innerHTML=`<div class="tile"><span class="pill">JAWAB DARI INGATANMU</span>
       ${aiRecallItems.map((q,i)=>`<div class="recall-question"><b>${i+1}. ${esc(q.question)}</b><textarea class="field ai-recall-ans" data-idx="${i}" placeholder="Tulis jawabanmu dengan bahasamu sendiri..."></textarea></div>`).join('')}
-      <button id="btnGradeAiRecall" onclick="submitAiRecallForGrading()">Periksa & Nilai Jawaban dengan AI</button>
+      <button id="btnGradeAiRecall" onclick="submitAiRecallForGrading()">Periksa &amp; Nilai Jawaban dengan AI</button>
       <div id="aiRecallGradeResult" style="margin-top:14px"></div>
     </div>`;
     toast('Pertanyaan Active Recall siap dikerjakan.');
@@ -1164,12 +1091,9 @@ async function submitAiRecallForGrading(){
   const subject=document.getElementById('aiSubjectInput').value.trim()||'Umum';
   const ansEls=[...document.querySelectorAll('.ai-recall-ans')];
   const items=aiRecallItems.map((q,i)=>({
-    question:q.question,
-    expectedConcept:q.expectedConcept,
-    userAnswer:(ansEls[i]?.value||'').trim()
+    question:q.question,expectedConcept:q.expectedConcept,userAnswer:(ansEls[i]?.value||'').trim()
   }));
   if(items.some(x=>x.userAnswer.length<3)){toast('Lengkapi semua jawaban sebelum diperiksa AI.');return}
-
   setLoading('btnGradeAiRecall',true,'Periksa & Nilai Jawaban dengan AI');
   try{
     const res=await callAiEndpoint('/api/ai/recall-grade',{material,subject,items});
@@ -1186,7 +1110,7 @@ async function submitAiRecallForGrading(){
       <span class="pill">HASIL EVALUASI AI ACTIVE RECALL</span>
       <div class="stat">${rev.overallScore}/100</div>
       <p>${esc(rev.generalFeedback)}</p>
-      ${rev.weakConcepts?.length?`<div class="alert-box"><b>Konsep yang belum dikuasai:</b><ul>${rev.weakConcepts.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:'<div class="alert-box info">Semua konsep utama pada pertanyaan ini sudah dikuasai dengan baik!</div>'}
+      ${rev.weakConcepts?.length?`<div class="alert-box"><b>Konsep yang belum dikuasai:</b><ul>${rev.weakConcepts.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:'<div class="alert-box info">Semua konsep utama sudah dikuasai dengan baik!</div>'}
       ${(rev.evaluations||[]).map((ev,idx)=>`<div class="tile" style="margin-top:10px">
         <div class="row" style="justify-content:space-between"><b>Soal ${idx+1}</b><span class="pill">${esc(ev.status)} · Skor ${ev.score}/100</span></div>
         <p style="margin:6px 0"><b>Koreksi:</b> ${esc(ev.correction)}</p>
@@ -1201,7 +1125,6 @@ async function submitAiRecallForGrading(){
   }
 }
 
-// 5. AI Explanation
 function fillExplainBankSelect(){
   const sel=document.getElementById('aiExplainBankSelect');if(!sel)return;
   sel.innerHTML='<option value="">-- Tulis pertanyaan atau konsep secara manual --</option>'+
@@ -1231,7 +1154,6 @@ async function runAiExplanation(){
   const errBox=document.getElementById('aiExplainError'),outBox=document.getElementById('aiExplainOutput');
   errBox.innerHTML='';
   if(question.length<6){errBox.innerHTML='<div class="alert-box">Tulis pertanyaan atau konsep minimal 6 karakter terlebih dahulu.</div>';return}
-
   setLoading('btnGenExplain',true,'Jelaskan dengan AI');
   try{
     const res=await callAiEndpoint('/api/ai/explain',{question,options,correctAnswer,material,subject});
@@ -1259,7 +1181,6 @@ function renderExplanationView(container,ex){
   </div>`;
 }
 
-// 6. AI Study Assistant
 function clearAssistantChat(){
   assistantHistory=[];
   document.getElementById('assistantChatBox').innerHTML='<div class="chat-msg ai">Percakapan direset. Silakan ajukan pertanyaan baru tentang materi yang dipilih.</div>';
@@ -1274,18 +1195,15 @@ async function askAssistant(){
   const errBox=document.getElementById('aiAssistantError');
   const chatBox=document.getElementById('assistantChatBox');
   errBox.innerHTML='';
-
   if(!question)return;
-  if(material.length<40){
-    errBox.innerHTML='<div class="alert-box">Pilih materi dari Perpustakaan atau tempel teks materi terlebih dahulu agar AI dapat menjawab berdasarkan sumber dokumen.</div>';
+  if(material.length<30){
+    errBox.innerHTML='<div class="alert-box">Pilih materi dari Perpustakaan atau tempel teks materi terlebih dahulu.</div>';
     return;
   }
-
   inp.value='';
   chatBox.innerHTML+=`<div class="chat-msg user">${esc(question)}</div>`;
   chatBox.scrollTop=chatBox.scrollHeight;
   setLoading('btnAskAssistant',true,'Kirim');
-
   try{
     const res=await callAiEndpoint('/api/ai/assistant',{question,material,title,subject,history:assistantHistory});
     const rep=res.reply;
@@ -1295,7 +1213,8 @@ async function askAssistant(){
       ?'<span class="pill" style="background:var(--green)">Ditemukan dalam materi</span>'
       :'<span class="pill" style="background:var(--pink)">Tidak ditemukan dalam materi</span>';
     const quote=rep.citedQuote?`<div class="muted" style="margin-top:6px;border-left:3px solid var(--purple);padding-left:8px">Rujukan: “${esc(rep.citedQuote)}”</div>`:'';
-    chatBox.innerHTML+=`<div class="chat-msg ai">${badge}<div style="margin-top:6px">${esc(rep.answer).replace(/\n+/g,'<br>')}</div>${quote}</div>`;
+    chatBox.innerHTML+=`<div class="chat-msg ai">${badge}<div style="margin-top:6px">${esc(rep.answer).replace(/
++/g,'<br>')}</div>${quote}</div>`;
     chatBox.scrollTop=chatBox.scrollHeight;
   }catch(err){
     errBox.innerHTML='<div class="alert-box"><b>Gagal memproses pertanyaan:</b> '+esc(err.message)+'</div>';
@@ -1325,7 +1244,7 @@ function openAiHistoryItem(id){
 }
 function deleteAiHistoryItem(id){if(confirm('Hapus riwayat AI ini?')){data.aiHistory=data.aiHistory.filter(x=>x.id!==id);persist()}}
 
-/* --- C. SISTEM BELAJAR: POMODORO, JADWAL, TARGET & KALENDER --- */
+/* --- POMODORO, JADWAL, TARGET & KALENDER --- */
 function setPomodoroMode(minutes,label){
   clearInterval(pomoInterval);pomoRunning=false;
   pomoSeconds=minutes*60;pomoTotalSeconds=minutes*60;pomoModeLabel=label;
@@ -1335,9 +1254,7 @@ function setPomodoroMode(minutes,label){
 }
 function togglePomodoro(){
   const btn=document.getElementById('btnPomoStart');
-  if(pomoRunning){
-    clearInterval(pomoInterval);pomoRunning=false;btn.textContent='Lanjutkan';return;
-  }
+  if(pomoRunning){clearInterval(pomoInterval);pomoRunning=false;btn.textContent='Lanjutkan';return;}
   pomoRunning=true;btn.textContent='Jeda';
   pomoInterval=setInterval(()=>{
     pomoSeconds--;
@@ -1431,15 +1348,14 @@ function renderPlanner(){
   const barEl=document.getElementById('dailyGoalBar');
   if(barEl)barEl.style.width=Math.min(100,Math.round((todayCount/(data.goals.dailySessions||1))*100))+'%';
 
-  // Update Home reminders & goal card
   const hTitle=document.getElementById('homeGoalTitle');
-  if(hTitle)hTitle.textContent=`Target harian: ${todayCount} / ${data.goals.dailySessions} sesi · Konsistensi ${streak} hari`;
+  if(hTitle)hTitle.textContent=`${todayCount} / ${data.goals.dailySessions} sesi hari ini`;
   const dueToday=data.schedules.filter(s=>!s.done&&s.date<=today);
   const banner=document.getElementById('dueReminderBanner');
   if(banner){
     if(dueToday.length){
       banner.classList.remove('hide');
-      banner.innerHTML=`<b>Pengingat Belajar (${dueToday.length} jadwal jatuh tempo/hari ini):</b> ${dueToday.slice(0,3).map(s=>`${esc(s.subject)} — ${esc(s.topic)} (${s.date} ${s.time})`).join(' · ')}`;
+      banner.innerHTML=`<b>Pengingat Belajar (${dueToday.length}):</b> ${dueToday.slice(0,3).map(s=>`${esc(s.subject)} — ${esc(s.topic)} (${s.date} ${s.time})`).join(' · ')}`;
     }else banner.classList.add('hide');
   }
 
@@ -1454,10 +1370,9 @@ function renderPlanner(){
         <button type="button" class="${s.done?'secondary':'soft'}" onclick="toggleScheduleDone(${s.id})">${s.done?'✓ Selesai':'Tandai Selesai'}</button>
         <button type="button" class="danger" onclick="deleteSchedule(${s.id})">Hapus</button>
       </div>
-    </div>`).join(''):'<div class="empty">Belum ada jadwal belajar. Tambahkan jadwal di atas untuk pengingat dan kalender.</div>';
+    </div>`).join(''):'<div class="empty">Belum ada jadwal belajar.</div>';
   }
 
-  // Render Kalender Bulanan
   const calGrid=document.getElementById('studyCalendarGrid');
   const calTitle=document.getElementById('calendarMonthTitle');
   if(calGrid&&calTitle){
@@ -1481,12 +1396,13 @@ function renderPlanner(){
   }
 }
 
-/* --- D. FITUR LAMA: CATATAN, SQ3R, ACTIVE RECALL, KUIS --- */
+/* --- CATATAN, SQ3R, ACTIVE RECALL, KUIS --- */
 function makeNote(){
   let m=data.materials.find(x=>x.id==noteMaterial.value);
   if(!m){toast('Simpan materi terlebih dahulu.');return}
   if(!m.text){toast('Materi ini belum memiliki teks.');return}
-  let lines=m.text.split(/\n+/).map(x=>x.trim()).filter(Boolean),html=`<article class="note"><span class="pill">${esc(m.subject)}</span><h2>${esc(m.title)}</h2><p class="muted">Disusun dari materi: ${esc(m.title)} · ${esc(m.source)}</p>`;
+  let lines=m.text.split(/
++/).map(x=>x.trim()).filter(Boolean),html=`<article class="note"><span class="pill">${esc(m.subject)}</span><h2>${esc(m.title)}</h2><p class="muted">Disusun dari materi: ${esc(m.title)} · ${esc(m.source)}</p>`;
   lines.forEach(line=>{let t=esc(line);if(line.length<75&&(/:$/.test(line)||line===line.toUpperCase()))html+=`<h3>${t}</h3>`;else{t=t.replace(/(pengertian|definisi|adalah|merupakan)/gi,'<span class="hl-y">$1</span>').replace(/(penting|harus|wajib|perlu|ingat)/gi,'<span class="hl-p">$1</span>').replace(/(rumus|formula|persamaan)/gi,'<span class="hl-g">$1</span>').replace(/(contoh|misalnya)/gi,'<span class="hl-b">$1</span>');html+=`<p>${t}</p>`}});
   html+='</article>';noteOutput.innerHTML=html;
   data.notes.unshift({id:Date.now(),material:m.title,subject:m.subject,created:new Date().toLocaleString('id-ID'),html});
@@ -1535,229 +1451,17 @@ function finishRecallReview(){
     persist();
   }
 }
-let sq3rAttachedImages = [];
-let sq3rPendingUnclear = [];
-let sq3rLastAiResult = null;
-
-function applyMaterialToSq3r(){
-  const sel=document.getElementById('sqMaterial');
-  if(!sel)return;
-  const m=data.materials.find(x=>String(x.id)===String(sel.value));
-  if(!m)return;
-  const titleEl=document.getElementById('sqTitle');
-  const subjEl=document.getElementById('sqSubject');
-  const textEl=document.getElementById('sqMaterialText');
-  if(titleEl&&!titleEl.value.trim())titleEl.value=m.title||'';
-  if(subjEl&&!subjEl.value.trim()&&m.subject)subjEl.value=m.subject;
-  if(textEl&&!textEl.value.trim())textEl.value=m.content||'';
-}
-
-function handleSq3rImagesChange(evt){
-  const files=Array.from((evt&&evt.target&&evt.target.files)||[]).slice(0,5);
-  const prev=document.getElementById('sqImagesPreview');
-  sq3rAttachedImages=[];
-  if(!files.length){
-    if(prev)prev.textContent='Belum ada foto dilampirkan.';
-    return;
-  }
-  if(prev)prev.textContent=`Memproses ${files.length} foto...`;
-  Promise.all(files.map(file=>new Promise(resolve=>{
-    const reader=new FileReader();
-    reader.onload=()=>{
-      const raw=String(reader.result||'');
-      const b64=raw.includes(',')?raw.split(',')[1]:'';
-      resolve({name:file.name,mimeType:file.type||'image/jpeg',base64:b64});
-    };
-    reader.readAsDataURL(file);
-  }))).then(list=>{
-    sq3rAttachedImages=list.filter(item=>item.base64);
-    if(prev){
-      prev.textContent=sq3rAttachedImages.length
-        ?`Foto terlampir (${sq3rAttachedImages.length}): ${sq3rAttachedImages.map(i=>i.name).join(', ')}`
-        :'Belum ada foto dilampirkan.';
-    }
-  });
-}
-
-function clearSq3rForm(){
-  ['sqTitle','sqSubject','sqMaterialText','sqSurvey','sqQuestion','sqRead','sqRecite','sqReview'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el)el.value='';
-  });
-  const fileEl=document.getElementById('sqImagesInput');
-  if(fileEl)fileEl.value='';
-  const prev=document.getElementById('sqImagesPreview');
-  if(prev)prev.textContent='Belum ada foto dilampirkan.';
-  const st=document.getElementById('sqAiStatus');
-  if(st)st.textContent='';
-  const unc=document.getElementById('sqUnclearBox');
-  if(unc){unc.classList.add('hide');unc.innerHTML='';}
-  const resBox=document.getElementById('sqAiResultBox');
-  if(resBox)resBox.innerHTML='';
-  sq3rAttachedImages=[];
-  sq3rPendingUnclear=[];
-  sq3rLastAiResult=null;
-}
-
-function buildLocalSq3rGuide(title,subject,sourceType,materialText){
-  const cleanText=(materialText||'').trim();
-  const sentences=cleanText.split(/(?<=[.!?])\s+/).filter(Boolean);
-  const firstFew=sentences.slice(0,3).join(' ')||cleanText.slice(0,260);
-  const topicLabel=title||subject||'Materi Belajar';
-  return{
-    detectedTitle:topicLabel,
-    survey:`Sumber (${sourceType}): ${topicLabel}. Tinjau poin utama berikut sebelum mendalami detail:\n- ${firstFew}`,
-    question:`1. Apa inti konsep dari "${topicLabel}"?\n2. Bagaimana hubungan antar-bagian penting pada materi ini?\n3. Contoh penerapan atau penjelasan sederhana mana yang paling mudah diingat?`,
-    read:`Baca dan pahami bagian utama materi:\n${cleanText.slice(0,700)}${cleanText.length>700?'...':''}`,
-    recite:`Jelaskan kembali "${topicLabel}" dengan bahasamu sendiri tanpa melihat teks, lalu uji pemahaman dengan menjawab pertanyaan Q secara lisan atau tertulis.`,
-    review:`Periksa kembali bagian yang masih ragu, catat istilah penting, dan buat ulasan singkat untuk mengunci ingatan.`,
-    unclearParts:[]
-  };
-}
-
-function renderSq3rUnclearPrompt(){
-  const box=document.getElementById('sqUnclearBox');
-  if(!box)return;
-  if(!Array.isArray(sq3rPendingUnclear)||!sq3rPendingUnclear.length){
-    box.classList.add('hide');
-    box.innerHTML='';
-    return;
-  }
-  box.classList.remove('hide');
-  box.innerHTML=`<div class="tile" style="background:#fffbeb;border-color:#f59e0b">
-    <strong>Konfirmasi Bagian Kurang Jelas</strong>
-    <p class="small muted" style="margin:4px 0 8px">Ada bagian catatan atau foto yang mungkin kurang jelas. Anda bisa menuliskan konfirmasi atau koreksinya lalu memperbarui hasil SQ3R.</p>
-    ${sq3rPendingUnclear.map((u,idx)=>`<div class="tile" style="margin-top:8px;background:#fff">
-      <div class="small"><b>${esc(u.location||'Bagian catatan')}</b> ${u.tentativeReading?`<span class="muted">(dugaan: "${esc(u.tentativeReading)}")</span>`:''}</div>
-      <div class="small" style="margin:4px 0">${esc(u.promptForStudent||'Mohon konfirmasi bagian ini.')}</div>
-      <input id="sqUnclearInp_${idx}" class="field" placeholder="Ketik bacaan atau maksud sebenarnya (opsional)...">
-    </div>`).join('')}
-    <div class="row" style="margin-top:10px"><button class="sm" onclick="runAiSq3r(true)">Perbarui SQ3R dengan Konfirmasi</button></div>
-  </div>`;
-}
-
-function renderSq3rAiOutput(sq,modelLabel){
-  const box=document.getElementById('sqAiResultBox');
-  if(!box||!sq)return;
-  sq3rLastAiResult=sq;
-  box.innerHTML=`<div class="tile" style="background:#fbfdfb">
-    <div class="between"><strong>Hasil SQ3R &amp; Ulasan — ${esc(sq.detectedTitle||'Materi Belajar')}</strong><span class="pill ok">${esc(modelLabel||'AI / Lokal')}</span></div>
-    <div class="tile" style="margin-top:8px;background:#fff"><b>S · Survey (Membaca Gambaran Umum)</b><p class="small" style="white-space:pre-line;margin:4px 0 0">${esc(sq.survey||'')}</p></div>
-    <div class="tile" style="margin-top:8px;background:#fff"><b>Q · Question (Pertanyaan Pemandu)</b><p class="small" style="white-space:pre-line;margin:4px 0 0">${esc(sq.question||'')}</p></div>
-    <div class="tile" style="margin-top:8px;background:#fff"><b>R1 · Read (Penjelasan &amp; Pemahaman Isi)</b><p class="small" style="white-space:pre-line;margin:4px 0 0">${esc(sq.read||'')}</p></div>
-    <div class="tile" style="margin-top:8px;background:#fff"><b>R2 · Recite (Uji Pemahaman &amp; Penuturan Ulang)</b><p class="small" style="white-space:pre-line;margin:4px 0 0">${esc(sq.recite||'')}</p></div>
-    <div class="tile" style="margin-top:8px;background:#fff"><b>R3 · Review (Ulasan &amp; Penguatan)</b><p class="small" style="white-space:pre-line;margin:4px 0 0">${esc(sq.review||'')}</p></div>
-    <div class="row" style="margin-top:10px"><button class="soft sm" onclick="applyAiSq3rToFields()">Isi ke Lembar Kerja di Bawah</button></div>
-  </div>`;
-}
-
-function applyAiSq3rToFields(){
-  if(!sq3rLastAiResult)return;
-  const tEl=document.getElementById('sqTitle');
-  if(tEl&&!tEl.value.trim()&&sq3rLastAiResult.detectedTitle)tEl.value=sq3rLastAiResult.detectedTitle;
-  const map={
-    sqSurvey:sq3rLastAiResult.survey||'',
-    sqQuestion:sq3rLastAiResult.question||'',
-    sqRead:sq3rLastAiResult.read||'',
-    sqRecite:sq3rLastAiResult.recite||'',
-    sqReview:sq3rLastAiResult.review||''
-  };
-  Object.entries(map).forEach(([id,val])=>{
-    const el=document.getElementById(id);
-    if(el&&val)el.value=val;
-  });
-  toast('Hasil SQ3R dimasukkan ke lembar kerja.');
-}
-
-async function runAiSq3r(isRetryWithClarification){
-  const title=document.getElementById('sqTitle').value.trim();
-  const subject=document.getElementById('sqSubject').value.trim()||'Umum';
-  const sourceType=document.getElementById('sqSourceType').value||'catatan_manual';
-  const material=document.getElementById('sqMaterialText').value.trim();
-  const statusEl=document.getElementById('sqAiStatus');
-
-  if(material.length<15&&sq3rAttachedImages.length===0){
-    toast('Masukkan teks catatan/materi atau unggah foto catatan/papan tulis terlebih dahulu.');
-    return;
-  }
-
-  let confirmedClarifications='';
-  if(isRetryWithClarification&&sq3rPendingUnclear.length){
-    confirmedClarifications=sq3rPendingUnclear.map((u,idx)=>{
-      const inp=document.getElementById(`sqUnclearInp_${idx}`);
-      const v=inp?inp.value.trim():'';
-      return v?`${u.location||'Bagian'}: ${v}`:'';
-    }).filter(Boolean).join('\n');
-  }
-
-  if(statusEl)statusEl.textContent='Memproses materi & menyusun SQ3R...';
-  try{
-    const res=await apiPost('/api/ai/sq3r',{
-      title,
-      subject,
-      sourceType,
-      material,
-      images:sq3rAttachedImages,
-      confirmedClarifications
-    });
-    const sq=res.sq3r||{};
-    if(sq.detectedTitle&&!title){
-      document.getElementById('sqTitle').value=sq.detectedTitle;
-    }
-    sq3rPendingUnclear=Array.isArray(sq.unclearParts)?sq.unclearParts:[];
-    renderSq3rUnclearPrompt();
-    renderSq3rAiOutput(sq,res.modelUsed||'AI');
-    if(statusEl)statusEl.textContent='Selesai diproses AI.';
-    recordActivityToday();persist();
-  }catch(_err){
-    const fallback=buildLocalSq3rGuide(title,subject,sourceType,material);
-    sq3rPendingUnclear=[];
-    renderSq3rUnclearPrompt();
-    renderSq3rAiOutput(fallback,'Panduan Lokal (Backend AI belum aktif)');
-    if(statusEl)statusEl.textContent='Panduan lokal ditampilkan (hubungkan backend AI untuk analisis penuh).';
-  }
-}
-
 function saveSQ3R(){
-  const title=document.getElementById('sqTitle').value.trim();
-  const survey=document.getElementById('sqSurvey').value.trim();
-  const question=document.getElementById('sqQuestion').value.trim();
-  const read=document.getElementById('sqRead').value.trim();
-  const recite=document.getElementById('sqRecite').value.trim();
-  const review=document.getElementById('sqReview').value.trim();
-  const sourceType=document.getElementById('sqSourceType')?.value||'catatan_manual';
-  const subject=document.getElementById('sqSubject')?.value.trim()||'';
-  const materialText=document.getElementById('sqMaterialText')?.value.trim()||'';
-
-  if(!title&&!question&&!read&&!materialText&&!sq3rLastAiResult){
-    toast('Isi judul topik, pertanyaan/catatan SQ3R, atau materi terlebih dahulu.');
-    return;
-  }
-
-  const matObj=data.materials.find(m=>String(m.id)===String(document.getElementById('sqMaterial').value));
-  const resolvedTitle=title||(sq3rLastAiResult&&sq3rLastAiResult.detectedTitle)||(matObj&&matObj.title)||'Latihan SQ3R';
-
-  data.sessions.unshift({
-    id:Date.now(),
-    kind:'sq3r',
-    material:(matObj&&matObj.title)||subject||sourceType,
-    sourceType,
-    title:resolvedTitle,
-    survey,
-    question,
-    read,
-    recite,
-    review,
-    aiResult:sq3rLastAiResult||null,
-    created:new Date().toLocaleString('id-ID')
-  });
+  const title=sqTitle.value.trim(),question=sqQuestion.value.trim(),recite=sqRecite.value.trim(),review=sqReview.value.trim();
+  if(!title&&!question&&!recite&&!review){toast('Isi minimal satu bagian SQ3R.');return}
+  const material=(data.materials.find(m=>m.id==sqMaterial.value)||{}).title||'Materi';
+  data.sessions.unshift({id:Date.now(),kind:'sq3r',material,title:title||'Latihan SQ3R',question,recite,review,created:new Date().toLocaleString('id-ID')});
   recordActivityToday();persist();renderSQ3RHistory();toast('Latihan SQ3R tersimpan.');
 }
-
 function renderSQ3RHistory(){
   const box=document.getElementById('sqHistory');if(!box)return;
-  const items=(data.sessions||[]).filter(x=>x.kind==='sq3r').slice(0,5);
-  box.innerHTML=items.length?'<h4>Latihan SQ3R tersimpan</h4>'+items.map(x=>`<div class="tile" style="margin:8px 0"><b>${esc(x.title||'Latihan SQ3R')}</b><p class="muted">${esc(x.material||'Materi')} · ${esc(x.created||'')}</p>${x.question?`<p><b>Question:</b> ${esc(x.question)}</p>`:''}${x.recite?`<p><b>Recite:</b> ${esc((x.recite||'').slice(0,220))}</p>`:''}${x.review?`<p><b>Review:</b> ${esc((x.review||'').slice(0,220))}</p>`:''}</div>`).join(''):'<p class="muted">Belum ada latihan SQ3R yang disimpan.</p>';
+  const items=data.sessions.filter(x=>x.kind==='sq3r').slice(0,5);
+  box.innerHTML=items.length?'<h4>Latihan SQ3R tersimpan</h4>'+items.map(x=>`<div class="tile" style="margin:8px 0"><b>${esc(x.title)}</b><p class="muted">${esc(x.material)} · ${esc(x.created)}</p>${x.question?`<p><b>Question:</b> ${esc(x.question)}</p>`:''}${x.recite?`<p><b>Recite:</b> ${esc(x.recite)}</p>`:''}${x.review?`<p><b>Review:</b> ${esc(x.review)}</p>`:''}</div>`).join(''):'';
 }
 
 function addQuestion(){
@@ -1828,7 +1532,7 @@ function renderActiveQuiz(){
   <div class="legend muted"><span>● Terjawab</span><span>● Ragu-ragu</span><span>○ Belum dijawab</span></div>
   <div id="quizQuestions">`+
   activeQuiz.questions.map((q,i)=>`<div id="question-${i}" class="question-card"><div class="row" style="justify-content:space-between;gap:8px"><b>${i+1}. ${esc(q.prompt)}</b><button type="button" class="${activeQuiz.doubt[i]?'':'secondary'}" onclick="toggleDoubt(${i})">${activeQuiz.doubt[i]?'✓ Ragu-ragu':'? Ragu-ragu'}</button></div>${q.opts.map((o,j)=>`<label style="display:block;padding:8px;margin-top:5px;background:#fff;border:1px solid var(--line);border-radius:10px"><input type="radio" name="ans${i}" value="${j}" ${activeQuiz.answers[i]===j?'checked':''} onchange="activeQuiz.answers[${i}]=${j};renderQuizStatus()"> ${'ABCD'[j]}. ${esc(o)}</label>`).join('')}</div>`).join('')+
-  `</div><div class="row" style="margin-top:14px"><button onclick="submitQuiz(false)">Kumpulkan jawaban & lihat nilai</button></div></div>`;
+  `</div><div class="row" style="margin-top:14px"><button onclick="submitQuiz(false)">Kumpulkan jawaban &amp; lihat nilai</button></div></div>`;
 }
 function jumpToQuestion(i){const el=document.getElementById('question-'+i);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function renderQuizStatus(){
@@ -1848,7 +1552,7 @@ function submitQuiz(auto){
   activeQuiz=null;
 }
 
-/* --- E. BACKUP, RESTORE & EVALUASI --- */
+/* --- BACKUP, RESTORE & EVALUASI --- */
 function exportBackup(){
   const payload={app:'StudyBloom',version:4,exportedAt:new Date().toISOString(),data};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
@@ -1883,7 +1587,6 @@ function refresh(){
 }
 function renderProgress(){
   refresh();
-  // Grafik perkembangan nilai (10 kuis terakhir secara kronologis)
   const chart=document.getElementById('scoreChart');
   if(chart){
     const recent=[...data.results].slice(0,10).reverse();
@@ -1907,18 +1610,17 @@ function renderProgress(){
   const weak=document.getElementById('weakTopics');
   weak.innerHTML=sortedWeak.length?sortedWeak.map(([t,n])=>`<div class="material"><strong>${esc(t)}</strong><span class="muted">${n} indikator perlu diperkuat.</span></div>`).join(''):'<div class="empty">Belum ada konsep yang terdeteksi lemah.</div>';
 
-  // Rekomendasi materi untuk dipelajari kembali
   const recBox=document.getElementById('studyRecommendations');
   if(recBox){
     const recs=[];
     sortedWeak.slice(0,3).forEach(([topic,cnt])=>{
-      recs.push(`Ulangi topik <b>${esc(topic)}</b> (${cnt} kekeliruan tercatat) menggunakan AI Summary atau AI Flashcards.`);
+      recs.push(`Ulangi topik <b>${esc(topic)}</b> (${cnt} kekeliruan tercatat).`);
     });
     const unpracticed=data.materials.filter(m=>!data.results.some(r=>r.material===m.title));
     unpracticed.slice(0,2).forEach(m=>{
-      recs.push(`Materi <b>${esc(m.title)}</b> (${esc(m.subject)}) belum pernah diuji dengan kuis. Buat 5–10 soal di AI Studio.`);
+      recs.push(`Materi <b>${esc(m.title)}</b> (${esc(m.subject)}) belum pernah diuji dengan kuis.`);
     });
-    recBox.innerHTML=recs.length?`<ul style="margin:6px 0;padding-left:20px">${recs.map(r=>`<li style="margin:6px 0">${r}</li>`).join('')}</ul>`:'<div class="muted">Semua materi sudah terlatih dengan baik! Tambahkan materi baru untuk target berikutnya.</div>';
+    recBox.innerHTML=recs.length?`<ul style="margin:6px 0;padding-left:20px">${recs.map(r=>`<li style="margin:6px 0">${r}</li>`).join('')}</ul>`:'<div class="muted">Semua materi sudah terlatih dengan baik!</div>';
   }
 
   history.innerHTML=data.sessions.length?data.sessions.map(s=>{
@@ -1928,6 +1630,5 @@ function renderProgress(){
 }
 
 document.getElementById('homeTodayBadge').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-refresh();renderMaterials();fillSelects();renderPlanner();checkBackendHealth();
-document.addEventListener('DOMContentLoaded',()=>{renderSQ3RHistory();});
+refresh();renderMaterials();fillSelects();renderPlanner();checkBackendHealth();renderSQ3RHistory();
 </script></body></html>
